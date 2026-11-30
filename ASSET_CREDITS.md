@@ -268,7 +268,6 @@ Intelligence teaser.
 | 18 | Boris Shaglov | Embedded image (xref 27) in `p32 (14).pdf`, 517×774 with alpha | `…/source/boris-shaglov.png` | `…/boris-shaglov.webp` |
 | 19 | Daniel Goldberg | Embedded image (xref 30) in `p32 (14).pdf`, 615×410 with alpha | `…/source/daniel-goldberg.png` | `…/daniel-goldberg.webp` |
 | 20 | Guy Farache | Embedded image (xref 24) in `p32 (14).pdf`, 765×1147 with alpha | `…/source/guy-farache.png` | `…/guy-farache.webp` |
-| 21 | Boris Plis | Embedded image (xref 25) in `p32 (14).pdf`, 517×775 with alpha | `…/source/boris-plis.png` | `…/boris-plis.webp` |
 | 22 | Dana Toren | Client-supplied photo (brief name `image(1).png`), 944×912 JPEG | `…/source/dana-toren.jpg` | `…/dana-toren.webp` |
 | 23 | Yuval Segev | Client-supplied photo (brief name `image.png`), 1306×1114 JPEG | `…/source/yuval-segev.jpg` | `…/yuval-segev.webp` |
 

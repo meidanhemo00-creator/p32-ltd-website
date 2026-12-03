@@ -6,6 +6,7 @@ import { Uniqueness } from "@/components/sections/Uniqueness";
 import { Playbook } from "@/components/sections/Playbook";
 import { Execution } from "@/components/sections/Execution";
 import { Team } from "@/components/sections/Team";
+import { Experience } from "@/components/sections/Experience";
 import { Resolution } from "@/components/sections/Resolution";
 import { Contact } from "@/components/sections/Contact";
 
@@ -20,6 +21,7 @@ export default function Home() {
       <Playbook />
       <Execution />
       <Team />
+      <Experience />
       <Resolution />
       <Contact />
     </main>

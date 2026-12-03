@@ -35,14 +35,31 @@ export const gap = {
 
 export const uniqueness = {
   headline: "As an objective & Trusted Executor, P32 operates without conflict of interest.",
-  body: "We manage the entire lifecycle: from scouting and development - to integration - to ensure an unfair advantage in the field.",
-  // Client's four-stage sequence (October 2026).
+  body: "Powered by our proprietary platform. We manage the entire lifecycle: from configuration - to integration - to ensure an unfair advantage in the field.",
+  // Client's five-stage sequence (December 2026 investor deck, "Our Approach").
   lifecycle: [
-    "Operational Challenge",
-    "Technology Scouting",
+    "Government Operational Requirement",
+    "Platform Configuration",
     "Architecture & Orchestration of a Holistic Solution",
-    "Success & Impact",
+    "POC & Field Deployment",
+    "Expert Support & Conducting the Orchestra",
   ],
+};
+
+// Credibility beat from the investor deck's "Experience & Reach" slide
+// (December 2026) -- also present verbatim in the law-enforcement deck.
+export const experience = {
+  label: "EXPERIENCE & REACH",
+  experienceLabel: "EXPERIENCE",
+  points: [
+    "Built by people who served in the world's leading intelligence agencies.",
+    "Field-proven products and solutions across multiple countries and organizations on different continents.",
+    "Decades of accumulated field experience.",
+  ],
+  reachLabel: "GLOBAL REACH",
+  reachNumber: "12",
+  reachCaption: "countries in the past 3 years.",
+  regions: ["Africa", "Middle East", "Europe", "United States"],
 };
 
 export const playbook = [

@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { assetPath } from "@/lib/basePath";
+import { contact } from "@/lib/content";
 import { IntroGate } from "@/components/IntroGate";
 import "./globals.css";
 
@@ -24,32 +25,96 @@ const jbMono = JetBrains_Mono({
 });
 
 const siteUrl = "https://p32.ltd";
+const ogTitle = "P32 — Defense Solution Architects";
+// Kept to ~160 chars and strictly to the firm's own positioning: no invented
+// capabilities, clients, certifications, or metrics.
+const description =
+  "P32 — Defense Solution Architects. An objective, trusted executor that bridges complex operational needs with cutting-edge execution, without conflict of interest.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "P32",
-  description:
-    "P32: Defense Solution Architects. An objective, trusted executor operating without conflict of interest across the full defense technology lifecycle.",
+  title: {
+    default: ogTitle,
+    template: "%s · P32",
+  },
+  description,
+  applicationName: "P32",
+  keywords: [
+    "P32",
+    "Defense Solution Architects",
+    "defense technology integration",
+    "trusted executor",
+    "objective integrator",
+    "intelligence solutions",
+    "national security technology",
+    "defense technology lifecycle",
+  ],
+  authors: [{ name: "P32", url: siteUrl }],
+  creator: "P32",
+  publisher: "P32",
+  category: "technology",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: assetPath("/icon.png?v=star"),
     apple: assetPath("/apple-icon.png?v=star"),
   },
   openGraph: {
-    title: "P32",
-    description:
-      "P32: Defense Solution Architects. An objective, trusted executor operating without conflict of interest across the full defense technology lifecycle.",
+    title: ogTitle,
+    description,
     url: siteUrl,
     siteName: "P32",
-    images: [{ url: "/og/p32-og.png", width: 1200, height: 630, alt: "P32" }],
+    images: [{ url: "/og/p32-og.png", width: 1200, height: 630, alt: ogTitle }],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "P32",
-    description:
-      "P32: Defense Solution Architects. An objective, trusted executor operating without conflict of interest across the full defense technology lifecycle.",
+    title: ogTitle,
+    description,
     images: ["/og/p32-og.png"],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0b0c",
+  colorScheme: "dark",
+};
+
+// Organization structured data, built only from the firm's own published
+// contact details. Rendered server-side into the static HTML so crawlers and
+// AI answer engines see it; not injected client-side.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "P32",
+  url: siteUrl,
+  logo: `${siteUrl}/brand/p32-lockup-black.png`,
+  image: `${siteUrl}/og/p32-og.png`,
+  description,
+  email: contact.email,
+  telephone: "+972-3-653-0997",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "HaNechoshet 3",
+    addressLocality: "Tel Aviv",
+    addressCountry: "IL",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: contact.email,
+    telephone: "+972-3-653-0997",
   },
 };
 
@@ -61,6 +126,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         {/* Synchronous, before-paint: adds `js-reveal` to <html> unless the
             visitor prefers reduced motion. CSS in globals.css only hides
             [data-reveal] elements when this class is present, so content
